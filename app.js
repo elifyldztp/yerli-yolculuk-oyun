@@ -379,19 +379,19 @@ const game = {
 };
 
 const vehicles = [
-  { id:"togg", name:"TOGG T10X", category:"Yerli elektrikli otomobil", description:"Bataryasıyla elektrikle çalışan, 0–100 kilometre hızlanmasına yaklaşık 7 saniye çıkan, çift motor seçeneği bulunan bir SUV otomobildir.", emoji:"🚙" },
-  { id:"kaan", name:"KAAN", category:"Yerli muharip uçak", description:"Çift motorlu, gizlilik özellikli, sesüstü hız yapabilen ve hava muharebesine uygun tasarlanan milli 5. nesil savaş uçağıdır.", emoji:"✈️" },
-  { id:"akinci", name:"AKINCI", category:"Yerli saldırı İHA", description:"Uçak gövdeli, ağır sınıf insansız hava aracıdır; yüksek irtifa ve uzun menzil ile füze ve akıllı mühimmat taşıyabilir.", emoji:"🚀" },
-  { id:"tb2", name:"Bayraktar TB2", category:"Yerli SİHA", description:"Hafif silahlı, orta irtifada görev yapan insansız hava aracıdır; kanatları pilli değil motorlu pervane, çok görevli kamera ve mühimmatla çalışır.", emoji:"🛩️" },
-  { id:"hürkus", name:"HÜRKUŞ", category:"Yerli eğitim uçağı", description:"Piston motorlu, tek turboprop motorlu veya eğitime uygun kabinle tasarlanan, akrobatik ve görev uçuşlarını destekleyen uçak türüdür.", emoji:"🛫" },
-  { id:"gokbey", name:"T625 GÖKBEY", category:"Yerli genel maksat helikopteri", description:"Çift türbinli, taşıma, personel transferi, hastane ve arama kurtarma görevleri için tasarlanan ağır olmayan helikopterdir.", emoji:"🚁" },
-  { id:"altay", name:"ALTAY", category:"Yerli ana muharebe tankı", description:"Modern zırhı, 120 milimetre topu, ileri atış kontrol sistemi ve üç kişilik mürettebatı olan ağır kara zırhlı araçtır.", emoji:"🛡️" },
-  { id:"kirpi", name:"BMC Kirpi", category:"Yerli zırhlı araç", description:"Mayın ve patlayıcıya karşı korunmalı, personel taşıma ve görev operasyonları için tasarlanan dört tekerlekli zırhlı araçtır.", emoji:"🚚" },
-  { id:"firtina", name:"T-155 FIRTINA", category:"Yerli obüs", description:"155 milimetre havan topu, paletli taşıma sistemi ve hızlı ateş desteği sunan ağır topçu aracıdır.", emoji:"💥" },
-  { id:"sarp", name:"ASELSAN SARP", category:"Yerli uzaktan kumandalı silah sistemi", description:"Araç veya kule üzerine takılır, kamera ve lazerli hedefleme ile uzaktan denetlenen çoklu silah platformudur.", emoji:"🎯" },
-  { id:"roketsan", name:"TRLG-230", category:"Yerli uzun menzilli füze sistemi", description:"Taşınabilir veya araç üstü platformdan atılan, hassas hedefleme ve 230 milimetre güdümlü topçu mühimmatına benzer fırlatma sistemi.", emoji:"🚀" },
-  { id:"temsa", name:"TEMSA Avenue", category:"Yerli şehir içi otobüs", description:"Şehirler arası veya toplu taşımada kullanılan, düşük girişli veya otobüs gövdeli, yerli tasarım yolcu aracıdır.", emoji:"🚌" },
-  { id:"t625", name:"HÜRJET", category:"Yerli jet eğitim uçağı", description:"Tek motorlu, önden jet itişli, ileri eğitim ve hafif saldırı görevleri için tasarlanan yerli jet eğitim uçağıdır.", emoji:"✈️" }
+  { id:"togg", name:"TOGG T10X", category:"Yerli elektrikli otomobil", description:"Bataryasıyla elektrikle çalışan, 0–100 kilometre hızlanmasına yaklaşık 7 saniye çıkan, çift motor seçeneği bulunan bir SUV otomobildir.", emoji:"🚙", photo:"togg" },
+  { id:"kaan", name:"KAAN", category:"Yerli muharip uçak", description:"Çift motorlu, gizlilik özellikli, sesüstü hız yapabilen ve hava muharebesine uygun tasarlanan milli 5. nesil savaş uçağıdır.", emoji:"✈️", photo:"kaan" },
+  { id:"akinci", name:"AKINCI", category:"Yerli saldırı İHA", description:"Uçak gövdeli, ağır sınıf insansız hava aracıdır; yüksek irtifa ve uzun menzil ile füze ve akıllı mühimmat taşıyabilir.", emoji:"🚀", photo:"akinci" },
+  { id:"tb2", name:"Bayraktar TB2", category:"Yerli SİHA", description:"Hafif silahlı, orta irtifada görev yapan insansız hava aracıdır; kanatları pilli değil motorlu pervane, çok görevli kamera ve mühimmatla çalışır.", emoji:"🛩️", photo:"tb2" },
+  { id:"hürkus", name:"HÜRKUŞ", category:"Yerli eğitim uçağı", description:"Piston motorlu, tek turboprop motorlu veya eğitime uygun kabinle tasarlanan, akrobatik ve görev uçuşlarını destekleyen uçak türüdür.", emoji:"🛫", photo:"hurkus" },
+  { id:"gokbey", name:"T625 GÖKBEY", category:"Yerli genel maksat helikopteri", description:"Çift türbinli, taşıma, personel transferi, hastane ve arama kurtarma görevleri için tasarlanan ağır olmayan helikopterdir.", emoji:"🚁", photo:"gokbey" },
+  { id:"altay", name:"ALTAY", category:"Yerli ana muharebe tankı", description:"Modern zırhı, 120 milimetre topu, ileri atış kontrol sistemi ve üç kişilik mürettebatı olan ağır kara zırhlı araçtır.", emoji:"🛡️", photo:"altay" },
+  { id:"kirpi", name:"BMC Kirpi", category:"Yerli zırhlı araç", description:"Mayın ve patlayıcıya karşı korunmalı, personel taşıma ve görev operasyonları için tasarlanan dört tekerlekli zırhlı araçtır.", emoji:"🚚", photo:"kirpi" },
+  { id:"firtina", name:"T-155 FIRTINA", category:"Yerli obüs", description:"155 milimetre havan topu, paletli taşıma sistemi ve hızlı ateş desteği sunan ağır topçu aracıdır.", emoji:"💥", photo:"firtina" },
+  { id:"sarp", name:"ASELSAN SARP", category:"Yerli uzaktan kumandalı silah sistemi", description:"Araç veya kule üzerine takılır, kamera ve lazerli hedefleme ile uzaktan denetlenen çoklu silah platformudur.", emoji:"🎯", photo:"kirpi" },
+  { id:"roketsan", name:"TRLG-230", category:"Yerli uzun menzilli füze sistemi", description:"Taşınabilir veya araç üstü platformdan atılan, hassas hedefleme ve 230 milimetre güdümlü topçu mühimmatına benzer fırlatma sistemi.", emoji:"🚀", photo:"roketsan" },
+  { id:"temsa", name:"TEMSA Avenue", category:"Yerli şehir içi otobüs", description:"Şehirler arası veya toplu taşımada kullanılan, düşük girişli veya otobüs gövdeli, yerli tasarım yolcu aracıdır.", emoji:"🚌", photo:"temsa" },
+  { id:"t625", name:"HÜRJET", category:"Yerli jet eğitim uçağı", description:"Tek motorlu, önden jet itişli, ileri eğitim ve hafif saldırı görevleri için tasarlanan yerli jet eğitim uçağıdır.", emoji:"✈️", photo:"hurjet" }
 ];
 
 function openGame() {
@@ -538,7 +538,7 @@ function renderQuestion() {
       label.textContent = "Bu özelliklere sahip yerli araç hangisi?";
       visual.className = "question-visual vehicle-illustration";
       visual.innerHTML = `
-        <span class="vehicle-emoji">${vehicleQuestion.emoji}</span>
+        <img class="vehicle-photo" src="assets/vehicles/${vehicleQuestion.photo}.jpg" alt="${vehicleQuestion.name}">
         <span class="food-nameplate">${vehicleQuestion.category}</span>
       `;
     } else {
