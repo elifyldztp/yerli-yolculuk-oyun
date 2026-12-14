@@ -372,13 +372,31 @@ const game = {
   streaks: [0, 0],
   questions: [],
   answered: [false, false],
+  mode: "food",
   timer: null,
   countdown: null,
   seconds: 15
 };
 
+const vehicles = [
+  { id:"togg", name:"TOGG T10X", category:"Yerli elektrikli otomobil", description:"Bataryasıyla elektrikle çalışan, 0–100 kilometre hızlanmasına yaklaşık 7 saniye çıkan, çift motor seçeneği bulunan bir SUV otomobildir.", emoji:"🚙" },
+  { id:"kaan", name:"KAAN", category:"Yerli muharip uçak", description:"Çift motorlu, gizlilik özellikli, sesüstü hız yapabilen ve hava muharebesine uygun tasarlanan milli 5. nesil savaş uçağıdır.", emoji:"✈️" },
+  { id:"akinci", name:"AKINCI", category:"Yerli saldırı İHA", description:"Uçak gövdeli, ağır sınıf insansız hava aracıdır; yüksek irtifa ve uzun menzil ile füze ve akıllı mühimmat taşıyabilir.", emoji:"🚀" },
+  { id:"tb2", name:"Bayraktar TB2", category:"Yerli SİHA", description:"Hafif silahlı, orta irtifada görev yapan insansız hava aracıdır; kanatları pilli değil motorlu pervane, çok görevli kamera ve mühimmatla çalışır.", emoji:"🛩️" },
+  { id:"hürkus", name:"HÜRKUŞ", category:"Yerli eğitim uçağı", description:"Piston motorlu, tek turboprop motorlu veya eğitime uygun kabinle tasarlanan, akrobatik ve görev uçuşlarını destekleyen uçak türüdür.", emoji:"🛫" },
+  { id:"gokbey", name:"T625 GÖKBEY", category:"Yerli genel maksat helikopteri", description:"Çift türbinli, taşıma, personel transferi, hastane ve arama kurtarma görevleri için tasarlanan ağır olmayan helikopterdir.", emoji:"🚁" },
+  { id:"altay", name:"ALTAY", category:"Yerli ana muharebe tankı", description:"Modern zırhı, 120 milimetre topu, ileri atış kontrol sistemi ve üç kişilik mürettebatı olan ağır kara zırhlı araçtır.", emoji:"🛡️" },
+  { id:"kirpi", name:"BMC Kirpi", category:"Yerli zırhlı araç", description:"Mayın ve patlayıcıya karşı korunmalı, personel taşıma ve görev operasyonları için tasarlanan dört tekerlekli zırhlı araçtır.", emoji:"🚚" },
+  { id:"firtina", name:"T-155 FIRTINA", category:"Yerli obüs", description:"155 milimetre havan topu, paletli taşıma sistemi ve hızlı ateş desteği sunan ağır topçu aracıdır.", emoji:"💥" },
+  { id:"sarp", name:"ASELSAN SARP", category:"Yerli uzaktan kumandalı silah sistemi", description:"Araç veya kule üzerine takılır, kamera ve lazerli hedefleme ile uzaktan denetlenen çoklu silah platformudur.", emoji:"🎯" },
+  { id:"roketsan", name:"TRLG-230", category:"Yerli uzun menzilli füze sistemi", description:"Taşınabilir veya araç üstü platformdan atılan, hassas hedefleme ve 230 milimetre güdümlü topçu mühimmatına benzer fırlatma sistemi.", emoji:"🚀" },
+  { id:"temsa", name:"TEMSA Avenue", category:"Yerli şehir içi otobüs", description:"Şehirler arası veya toplu taşımada kullanılan, düşük girişli veya otobüs gövdeli, yerli tasarım yolcu aracıdır.", emoji:"🚌" },
+  { id:"t625", name:"HÜRJET", category:"Yerli jet eğitim uçağı", description:"Tek motorlu, önden jet itişli, ileri eğitim ve hafif saldırı görevleri için tasarlanan yerli jet eğitim uçağıdır.", emoji:"✈️" }
+];
+
 function openGame() {
   const city = cities.find(item => item.id === activeCityId);
+  game.mode = "food";
   gameModal.querySelectorAll(".game-confetti").forEach(item => item.remove());
   if (game.timer) window.clearTimeout(game.timer);
   if (game.countdown) window.clearInterval(game.countdown);
@@ -390,6 +408,30 @@ function openGame() {
   game.questions = city.foods.map(food => ({ food, mode: "city" }));
 
   gameTitle.textContent = "Lezzet Dedektifi";
+  scoreOne.textContent = "0 puan";
+  scoreTwo.textContent = "0 puan";
+  document.querySelector("#streakOne").textContent = "Seri 0";
+  document.querySelector("#streakTwo").textContent = "Seri 0";
+  gameModal.classList.add("open");
+  gameBackdrop.classList.add("open");
+  gameModal.setAttribute("aria-hidden", "false");
+  renderQuestion();
+}
+
+function openVehicleGame() {
+  gameModal.querySelectorAll(".game-confetti").forEach(item => item.remove());
+  if (game.timer) window.clearTimeout(game.timer);
+  if (game.countdown) window.clearInterval(game.countdown);
+  game.mode = "vehicle";
+  game.round = 0;
+  game.turn = 0;
+  game.scores = [0, 0];
+  game.streaks = [0, 0];
+  game.answered = [false, false];
+  game.questions = shuffled(vehicles).slice(0, 6).map(vehicle => ({ vehicle, mode: "vehicle" }));
+
+  gameTitle.textContent = "Yerli Araç Dedektifi";
+  roundChip.textContent = "Soru 1 / 6";
   scoreOne.textContent = "0 puan";
   scoreTwo.textContent = "0 puan";
   document.querySelector("#streakOne").textContent = "Seri 0";
@@ -462,13 +504,25 @@ function renderQuestion() {
   roundChip.textContent = `Soru ${game.round + 1} / ${game.questions.length}`;
 
   let options;
-  const wrongCities = shuffled(cities.filter(item => item.id !== city.id)).slice(0, 2);
-  options = shuffled([city, ...wrongCities]).map(item => ({
-    label: "Seçenek",
-    cityId: item.id,
-    correct: item.id === city.id
-  }));
-  renderGuessMap(city, options);
+  let vehicleQuestion = null;
+  if (game.mode === "vehicle") {
+    vehicleQuestion = question.vehicle;
+    const wrongVehicles = shuffled(vehicles.filter(item => item.id !== vehicleQuestion.id)).slice(0, 2);
+    options = shuffled([vehicleQuestion, ...wrongVehicles]).map(item => ({
+      label: item.name,
+      cityId: item.id,
+      correct: item.id === vehicleQuestion.id
+    }));
+    document.querySelector("#guessMarkers").innerHTML = "";
+  } else {
+    const wrongCities = shuffled(cities.filter(item => item.id !== city.id)).slice(0, 2);
+    options = shuffled([city, ...wrongCities]).map(item => ({
+      label: "Seçenek",
+      cityId: item.id,
+      correct: item.id === city.id
+    }));
+    renderGuessMap(city, options);
+  }
 
   [0, 1].forEach(playerIndex => {
     const zone = playerIndex === 0 ? playerOne : playerTwo;
@@ -478,16 +532,26 @@ function renderQuestion() {
     const grid = document.querySelector(playerIndex === 0 ? "#answerGridOne" : "#answerGridTwo");
     const result = document.querySelector(playerIndex === 0 ? "#resultOne" : "#resultTwo");
     zone.classList.remove("answered-correct", "answered-wrong");
-    name.textContent = question.food.description || question.food.detail;
-    label.textContent = "Bu lezzetin özelliklerinden hangi şehri tahmin et?";
     result.textContent = "Cevabı seç!";
-    visual.className = "question-visual food-illustration";
-    visual.innerHTML = `
-      <img class="food-photo" src="assets/${question.food.photo}.jpg" alt="${question.food.name}">
-      <span class="food-nameplate">${question.food.detail}</span>
-    `;
+    if (game.mode === "vehicle") {
+      name.textContent = vehicleQuestion.description;
+      label.textContent = "Bu özelliklere sahip yerli araç hangisi?";
+      visual.className = "question-visual vehicle-illustration";
+      visual.innerHTML = `
+        <span class="vehicle-emoji">${vehicleQuestion.emoji}</span>
+        <span class="food-nameplate">${vehicleQuestion.category}</span>
+      `;
+    } else {
+      name.textContent = question.food.description || question.food.detail;
+      label.textContent = "Bu lezzetin özelliklerinden hangi şehri tahmin et?";
+      visual.className = "question-visual food-illustration";
+      visual.innerHTML = `
+        <img class="food-photo" src="assets/${question.food.photo}.jpg" alt="${question.food.name}">
+        <span class="food-nameplate">${question.food.detail}</span>
+      `;
+    }
     grid.innerHTML = options.map((option, index) => `
-      <button class="answer-button" data-correct="${option.correct}" data-city="${option.cityId}" data-player="${playerIndex}" data-key="${playerIndex === 0 ? ["A","S","D"][index] : ["1","2","3"][index]}">${playerIndex === 0 ? ["A","S","D"][index] : ["1","2","3"][index]} seçeneği</button>
+      <button class="answer-button" data-correct="${option.correct}" data-city="${option.cityId}" data-player="${playerIndex}" data-key="${playerIndex === 0 ? ["A","S","D"][index] : ["1","2","3"][index]}">${game.mode === "vehicle" ? option.label : `${playerIndex === 0 ? ["A","S","D"][index] : ["1","2","3"][index]} seçeneği`}</button>
     `).join("");
     grid.querySelectorAll(".answer-button").forEach(button => {
       button.addEventListener("click", () => answerQuestion(playerIndex, button));
@@ -495,7 +559,11 @@ function renderQuestion() {
   });
 
   startCountdown();
-  speak(`Yeni lezzet ipucu. ${question.food.description || question.food.detail}. Bu özelliklere göre hangi şehirden olabilir?`);
+  if (game.mode === "vehicle") {
+    speak(`Yeni araç ipucu. ${vehicleQuestion.description} Bu özelliklere göre bu yerli araç hangisi?`);
+  } else {
+    speak(`Yeni lezzet ipucu. ${question.food.description || question.food.detail}. Bu özelliklere göre hangi şehirden olabilir?`);
+  }
 }
 
 function startCountdown() {
@@ -622,10 +690,13 @@ function revealAnswers() {
   document.querySelector("#streakOne").textContent = `Seri ${game.streaks[0]}`;
   document.querySelector("#streakTwo").textContent = `Seri ${game.streaks[1]}`;
   playTone(game.scores[0] === game.scores[1] ? false : true);
-  const correctCity = correctButton
-    ? cities.find(item => item.id === correctButton.dataset.city)?.name
-    : "";
-  speak(`Doğru cevap ${correctCity}. Oyuncu 1: ${document.querySelector("#resultOne").textContent}. Oyuncu 2: ${document.querySelector("#resultTwo").textContent}.`);
+  let correctAnswerName = "";
+  if (correctButton) {
+    correctAnswerName = game.mode === "vehicle"
+      ? vehicles.find(item => item.id === correctButton.dataset.city)?.name
+      : cities.find(item => item.id === correctButton.dataset.city)?.name;
+  }
+  speak(`Doğru cevap ${correctAnswerName}. Oyuncu 1: ${document.querySelector("#resultOne").textContent}. Oyuncu 2: ${document.querySelector("#resultTwo").textContent}.`);
 }
 
 function finishGame() {
@@ -653,13 +724,16 @@ function finishGame() {
     visual.style.fontSize = "76px";
     grid.innerHTML = playerIndex === 0
       ? `<button class="answer-button" id="playAgain">Tekrar Oyna</button>`
-      : `<button class="answer-button" id="changeCity">Şehir Değiştir</button>`;
+      : `<button class="answer-button" id="changeCity">${game.mode === "vehicle" ? "Ana Menü" : "Şehir Değiştir"}</button>`;
     result.textContent = `${game.scores[playerIndex]} puan`;
   });
-  document.querySelector("#playAgain").addEventListener("click", openGame);
+  document.querySelector("#playAgain").addEventListener("click", () => {
+    if (game.mode === "vehicle") openVehicleGame();
+    else openGame();
+  });
   document.querySelector("#changeCity").addEventListener("click", () => {
     closeGame();
-    openPanel();
+    if (game.mode !== "vehicle") openPanel();
   });
   if (game.scores[0] !== game.scores[1]) {
     const confetti = document.createElement("div");
@@ -673,6 +747,7 @@ function finishGame() {
 }
 
 document.querySelector("#gameLaunch").addEventListener("click", openGame);
+document.querySelector("#vehicleLaunch").addEventListener("click", openVehicleGame);
 document.querySelector("#gameClose").addEventListener("click", closeGame);
 gameBackdrop.addEventListener("click", closeGame);
 const smartboardAddress = document.querySelector("#smartboardAddress");

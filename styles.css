@@ -297,6 +297,18 @@ button { font: inherit; }
   box-shadow: 0 8px 18px rgba(121, 87, 25, .08);
 }
 .game-launch span { margin-right: 5px; }
+.vehicle-launch {
+  height: 42px;
+  border: 2px solid #e2d7bc;
+  border-radius: 14px;
+  padding: 0 15px;
+  background: #fffdf7;
+  color: #5d4a24;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(121, 87, 25, .06);
+}
+.vehicle-launch span { margin-right: 5px; }
 .round-arrow {
   width: 42px;
   height: 42px;
@@ -966,6 +978,25 @@ button { font: inherit; }
   height: 100%;
   object-fit: cover;
   filter: saturate(.92) contrast(.96);
+}
+.question-visual.vehicle-illustration {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  background:
+    radial-gradient(circle at 50% 43%, rgba(255,255,255,.96) 0 25%, transparent 26%),
+    linear-gradient(135deg, #dff4ef 0%, #fff0b9 55%, #f5c876 100%);
+}
+.question-visual.vehicle-illustration::before {
+  display: none;
+}
+.vehicle-emoji {
+  position: relative;
+  z-index: 2;
+  font-size: 96px;
+  line-height: 1;
+  filter: drop-shadow(0 10px 12px rgba(78,68,42,.16));
 }
 .question-visual .food-emoji {
   position: relative;
