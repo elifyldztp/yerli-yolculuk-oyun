@@ -678,7 +678,7 @@ gameBackdrop.addEventListener("click", closeGame);
 const smartboardAddress = document.querySelector("#smartboardAddress");
 if (smartboardAddress) {
   smartboardAddress.addEventListener("click", () => {
-    if (navigator.clipboard) navigator.clipboard.writeText("http://192.168.1.109:8080/");
+    if (navigator.clipboard) navigator.clipboard.writeText("https://elifyldztp.github.io/yerli-yolculuk-oyun/");
   });
 }
 
