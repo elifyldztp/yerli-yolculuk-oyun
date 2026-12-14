@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0da9a1" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Yerli Yolculuk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <button class="icon-button" id="menuButton" aria-label="Menü">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="brand" id="brandButton" aria-label="Ana sayfa">
+          <span class="brand-mark">Y</span>
+          <span>
+            <strong>Yerli Yolculuk</strong>
+            <small>Şehirleriyle tanış</small>
+          </span>
+        </button>
+        <button class="voice-button" id="headerVoice" aria-label="Sesi aç">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Zm7 8.4a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.9V21H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.7a7 7 0 0 0 6-6.9Z"/></svg>
+        </button>
+      </header>
+      <button class="smartboard-address" id="smartboardAddress" aria-label="Akıllı tahta adresini aç">
+        <span>AKILLI TAHTA</span>
+        <strong>192.168.1.109:8080</strong>
+      </button>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Türkiye’nin lezzetli yolları</p>
+          <h1><span id="cityName">İstanbul</span><span id="cityPossessive">’u</span> keşfet</h1>
+          <p id="cityDescription">İki kıtanın buluştuğu şehir; deniz, tarih ve benzersiz tatlar.</p>
+        </div>
+
+        <div class="map-stage">
+          <div class="compass">K</div>
+          <svg id="turkeyMap" class="turkey-map" viewBox="0 0 800 420" role="img" aria-label="Türkiye şehir haritası">
+            <defs>
+              <linearGradient id="mapFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff1af"/>
+                <stop offset="1" stop-color="#f3a936"/>
+              </linearGradient>
+              <filter id="mapShadow" x="-20%" y="-20%" width="140%" height="150%">
+                <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#9d5a1d" flood-opacity=".22"/>
+              </filter>
+            </defs>
+            <path class="map-shadow" d="M92 194l28-23 44 7 31-26 65 12 44-28 82 16 54-20 53 23 65-18 60 24 75-9 40 31-17 32-49 9-39 30-70-5-53 27-63-9-65 17-67-20-64 2-42-30-78 1z"/>
+            <path class="map-land" filter="url(#mapShadow)" d="M92 194l28-23 44 7 31-26 65 12 44-28 82 16 54-20 53 23 65-18 60 24 75-9 40 31-17 32-49 9-39 30-70-5-53 27-63-9-65 17-67-20-64 2-42-30-78 1z"/>
+            <g class="map-lines">
+              <path d="M164 178l56 38 44-8 31 38 62-25 67 38"/>
+              <path d="M260 164l39 44 57-19 58 31"/>
+              <path d="M356 152l-3 37 62 31 60-40"/>
+              <path d="M472 155l-4 65 66 28 50-35"/>
+              <path d="M584 173l-8 40 62 15"/>
+            </g>
+            <g id="cityMarkers"></g>
+          </svg>
+        </div>
+      </section>
+
+      <section class="favorites">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Bu şehirde dene</p>
+            <h2>Yöresel lezzetler</h2>
+          </div>
+          <div class="section-actions">
+            <button class="game-launch" id="gameLaunch">
+              <span>🎮</span> İki Kişilik Oyna
+            </button>
+            <button class="round-arrow" id="nextFood" aria-label="Sonraki lezzet">→</button>
+          </div>
+        </div>
+        <div class="food-track" id="foodTrack"></div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Ana menü">
+        <button class="nav-item active" data-view="home">
+          <svg viewBox="0 0 24 24"><path d="M3 11.2 12 3l9 8.2v8.3a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-8.3Zm7 9.8h4v-6h-4v6Z"/></svg>
+          <span>Keşfet</span>
+        </button>
+        <button class="nav-item" data-view="map">
+          <svg viewBox="0 0 24 24"><path d="M9 18.2 3.5 20V5.8L9 4v14.2Zm6 1.8V5.8l5.5-1.8V18L15 20ZM11 20V5.8l2-.6V19l-2 1Z"/></svg>
+          <span>Harita</span>
+        </button>
+        <button class="nav-item" data-view="favorites">
+          <svg viewBox="0 0 24 24"><path d="M12 21.2 10.55 19.9C5.4 15.3 2 12.2 2 8.5A5.5 5.5 0 0 1 7.5 3 6.1 6.1 0 0 1 12 5.1 6.1 6.1 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5c0 3.7-3.4 6.8-8.55 11.4L12 21.2Z"/></svg>
+          <span>Favoriler</span>
+        </button>
+        <button class="nav-item" data-view="profile">
+          <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5.5 0-10 2.7-10 6v2h20v-2c0-3.3-4.5-6-10-6Z"/></svg>
+          <span>Profil</span>
+        </button>
+      </nav>
+    </main>
+
+    <aside class="city-panel" id="cityPanel" aria-hidden="true">
+      <button class="panel-close" id="panelClose" aria-label="Kapat">×</button>
+      <p class="eyebrow">Şehir seç</p>
+      <h2>Yolculuğa nereden başla?</h2>
+      <div class="city-list" id="cityList"></div>
+    </aside>
+    <div class="panel-backdrop" id="panelBackdrop"></div>
+
+    <section class="game-modal" id="gameModal" aria-hidden="true">
+      <button class="game-close" id="gameClose" aria-label="Oyunu kapat">×</button>
+      <div class="game-header">
+        <div>
+          <p class="eyebrow">İki kişilik oyun</p>
+          <h2 id="gameTitle">İstanbul Lezzet Yarışı</h2>
+        </div>
+        <div class="game-status">
+          <div class="round-chip" id="roundChip">Soru 1 / 6</div>
+          <div class="timer-ring" id="timerRing"><span id="timerValue">15</span></div>
+        </div>
+      </div>
+      <div class="split-arena">
+        <section class="player-zone player-one" id="playerOne">
+          <div class="player-top">
+            <span class="player-avatar">1</span>
+            <div><small>Oyuncu 1</small><strong id="scoreOne">0 puan</strong></div>
+            <em class="streak" id="streakOne">Seri 0</em>
+          </div>
+          <div class="question-card">
+            <div class="question-visual" id="visualOne"></div>
+            <p class="question-label" id="questionLabelOne">Bu lezzet hangi şehirde?</p>
+            <h3 id="questionNameOne">Sultanahmet Köftesi</h3>
+          </div>
+          <div class="answer-grid" id="answerGridOne"></div>
+          <div class="zone-result" id="resultOne"></div>
+        </section>
+        <div class="guess-map" id="guessMap" aria-label="Türkiye haritasında şehir tahmini">
+          <span class="guess-map-label">Haritada tahminini işaretle</span>
+          <svg viewBox="0 0 800 420" role="img" aria-label="Büyük Türkiye haritası">
+            <path class="guess-land" d="M92 194l28-23 44 7 31-26 65 12 44-28 82 16 54-20 53 23 65-18 60 24 75-9 40 31-17 32-49 9-39 30-70-5-53 27-63-9-65 17-67-20-64 2-42-30-78 1z"/>
+            <g class="guess-map-lines">
+              <path d="M164 178l56 38 44-8 31 38 62-25 67 38"/>
+              <path d="M260 164l39 44 57-19 58 31"/>
+              <path d="M356 152l-3 37 62 31 60-40"/>
+              <path d="M472 155l-4 65 66 28 50-35"/>
+              <path d="M584 173l-8 40 62 15"/>
+            </g>
+            <g id="guessMarkers"></g>
+          </svg>
+        </div>
+
+        <section class="player-zone player-two" id="playerTwo">
+          <div class="player-top">
+            <span class="player-avatar">2</span>
+            <div><small>Oyuncu 2</small><strong id="scoreTwo">0 puan</strong></div>
+            <em class="streak" id="streakTwo">Seri 0</em>
+          </div>
+          <div class="question-card">
+            <div class="question-visual" id="visualTwo"></div>
+            <p class="question-label" id="questionLabelTwo">Bu lezzet hangi şehre ait?</p>
+            <h3 id="questionNameTwo">Sultanahmet Köftesi</h3>
+          </div>
+          <div class="answer-grid" id="answerGridTwo"></div>
+          <div class="zone-result" id="resultTwo"></div>
+        </section>
+      </div>
+    </section>
+    <div class="game-backdrop" id="gameBackdrop"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
