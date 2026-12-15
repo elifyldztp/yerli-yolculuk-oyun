@@ -750,13 +750,6 @@ document.querySelector("#gameLaunch").addEventListener("click", openGame);
 document.querySelector("#vehicleLaunch").addEventListener("click", openVehicleGame);
 document.querySelector("#gameClose").addEventListener("click", closeGame);
 gameBackdrop.addEventListener("click", closeGame);
-const smartboardAddress = document.querySelector("#smartboardAddress");
-if (smartboardAddress) {
-  smartboardAddress.addEventListener("click", () => {
-    if (navigator.clipboard) navigator.clipboard.writeText("https://elifyldztp.github.io/yerli-yolculuk-oyun/");
-  });
-}
-
 document.addEventListener("keydown", event => {
   if (!gameModal.classList.contains("open")) return;
   const keyMap = {

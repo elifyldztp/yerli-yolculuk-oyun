@@ -52,6 +52,7 @@ button { font: inherit; }
   background: rgba(255,255,255,.94);
   color: var(--ink);
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   box-shadow: 0 12px 30px rgba(47,68,62,.12);
   backdrop-filter: blur(12px);
