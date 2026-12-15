@@ -68,6 +68,7 @@ button { font: inherit; }
 .smartboard-address strong {
   margin-top: 2px;
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 .icon-button, .voice-button, .round-arrow {
